@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.15"
 
 [[package]]
@@ -122,6 +122,38 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", hash = "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026", size = 134521, upload-time = "2026-11-01T11:20:05.59Z" },
+]
+
+[[package]]
+name = "archil"
+version = "0.24.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "archil-api-types", extra = ["process"] },
+    { name = "httpx", extra = ["http2"] },
+    { name = "synchronicity" },
+    { name = "websockets" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f6/04/877950661cef441d786e5e31d1c7c180a1093652b97688958905378614b4/archil-0.24.0.tar.gz", hash = "sha256:a8718757df4738427aaf5b31397bb95fc44fce804f7c10c711c4fbe436bd7f92", size = 119674, upload-time = "2026-12-01T20:33:29.233Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/47/6a/56eda7cf050842e1e89001fb58f494e7251f4881f7af8f75954f3c43e309/archil-0.24.0-py3-none-any.whl", hash = "sha256:b7e90a91e5da572de0585f980684f756c268237a52079bf2a52d2853dce6ca7d", size = 119139, upload-time = "2026-12-01T20:33:28.135Z" },
+]
+
+[[package]]
+name = "archil-api-types"
+version = "0.0.111"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/74/28/1ba4cb6a45ef012e49b5381ea93ef405b46d919782212a0398acf7f12bb1/archil_api_types-0.0.111.tar.gz", hash = "sha256:96809549affc662ef0597cca5870855d90b9a892b03067d478a96dfa607cf1fb", size = 13744, upload-time = "2026-12-01T19:30:26.101Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8d/d3/5f1c407c41aafe3bb271881e6c0325be2d96f0769f17d3eab0c54431f1eb/archil_api_types-0.0.111-py3-none-any.whl", hash = "sha256:7bfc58887e9923374ad7e9fbad6ba0d12dd40710c83fe6d962aa81023caf8434", size = 15195, upload-time = "2026-12-01T19:30:25.042Z" },
+]
+
+[package.optional-dependencies]
+process = [
+    { name = "protobuf" },
 ]
 
 [[package]]
@@ -649,6 +681,11 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz", hash = "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc", size = 141406, upload-time = "2024-12-06T15:37:23.222Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad", size = 73517, upload-time = "2024-12-06T15:37:21.509Z" },
+]
+
+[package.optional-dependencies]
+http2 = [
+    { name = "h2" },
 ]
 
 [[package]]
@@ -1427,6 +1464,7 @@ name = "sandbox-benchmarks"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "archil" },
     { name = "boat-sdk" },
     { name = "boxd" },
     { name = "daytona" },
@@ -1444,6 +1482,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "archil", specifier = ">=0.24.0" },
     { name = "boat-sdk", specifier = ">=1.13.0" },
     { name = "boxd", specifier = ">=0.3.5" },
     { name = "daytona", specifier = ">=0.232.0" },
