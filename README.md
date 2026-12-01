@@ -1,8 +1,8 @@
 # Sandbox Benchmarks
 
 An experiment comparing how code running in a remote sandbox can call functions on the host machine, across
-eight sandbox providers: Pydantic Logfire Agent Sandboxes, Modal, E2B, Daytona, Vercel Sandbox, Cloudflare sandboxes,
-boat.dev and boxd.
+nine sandbox providers: Pydantic Logfire Agent Sandboxes, Modal, E2B, Daytona, Vercel Sandbox, Cloudflare sandboxes,
+boat.dev, boxd and Archil.
 
 Each script in `play_tune/` runs the same program in a sandbox, a tune that calls `play(note, seconds)` 78
 times, and the host plays each note through the speakers. The modules in `benchmarks/` time five
@@ -10,19 +10,20 @@ cases on each provider.
 
 <!-- results: written by results.py -->
 
-Median milliseconds from GCP us-east4-a, 2026-11-25 to 2026-11-26, from asking for a new session to having the result:
+Median milliseconds from GCP us-east4-a, 2026-11-25 to 2026-12-01, from asking for a new session to having the result:
 
 | Provider                                                                       | `1 + 1`     | `1 + 1` direct | one external call | 5 feeds    | 10 feeds x 5 calls |
 | ------------------------------------------------------------------------------ | ----------- | -------------- | ----------------- | ---------- | ------------------ |
-| [Pydantic Logfire (turbo)](https://pydantic.dev/docs/logfire/agent-sandboxes/) | 24          | 23             | 36                | 74         | 692 (1.0x)         |
-| [Pydantic Logfire](https://pydantic.dev/docs/logfire/agent-sandboxes/)         | 85 (3.5x)   | 85 (3.7x)      | 91 (2.5x)         | 125 (1.7x) | 661                |
-| [E2B](https://e2b.dev)                                                         | 459 (19x)   | 514 (22x)      | 548 (15x)         | 773 (10x)  | 5056 (7.6x)        |
-| [Modal](https://modal.com/docs/guide/sandboxes)                                | 464 (19x)   | 414 (18x)      | 434 (12x)         | 818 (11x)  | 1480 (2.2x)        |
-| [Daytona](https://www.daytona.io)                                              | 506 (21x)   | 131 (5.7x)     | 569 (16x)         | 926 (13x)  | 3306 (5.0x)        |
-| [boxd](https://boxd.sh)                                                        | 787 (33x)   | 828 (36x)      | 799 (22x)         | 847 (11x)  | 1282 (1.9x)        |
-| [Cloudflare sandbox](https://developers.cloudflare.com/sandbox/)               | 880 (37x)   | 960 (42x)      | 886 (25x)         | 914 (12x)  | 3243 (4.9x)        |
-| [Vercel](https://vercel.com/docs/sandbox)                                      | 1070 (45x)  | 772 (34x)      | 944 (26x)         | 1543 (21x) | 5934 (9.0x)        |
-| [boat.dev](https://boat.dev)                                                   | 2395 (100x) | 1016 (44x)     | 2390 (66x)        | 3702 (50x) | 7480 (11x)         |
+| [Pydantic Logfire (turbo)](https://pydantic.dev/docs/logfire/agent-sandboxes/) | 24          | 23             | 36                | 74         | 692 (2.0x)         |
+| [Pydantic Logfire](https://pydantic.dev/docs/logfire/agent-sandboxes/)         | 85 (3.5x)   | 85 (3.7x)      | 91 (2.5x)         | 125 (1.7x) | 661 (1.9x)         |
+| [Archil](https://archil.com)                                                   | 96 (4.0x)   | 50 (2.2x)      | 93 (2.6x)         | 112 (1.5x) | 345                |
+| [E2B](https://e2b.dev)                                                         | 459 (19x)   | 514 (22x)      | 548 (15x)         | 773 (10x)  | 5056 (15x)         |
+| [Modal](https://modal.com/docs/guide/sandboxes)                                | 464 (19x)   | 414 (18x)      | 434 (12x)         | 818 (11x)  | 1480 (4.3x)        |
+| [Daytona](https://www.daytona.io)                                              | 506 (21x)   | 131 (5.7x)     | 569 (16x)         | 926 (13x)  | 3306 (9.6x)        |
+| [boxd](https://boxd.sh)                                                        | 787 (33x)   | 828 (36x)      | 799 (22x)         | 847 (11x)  | 1282 (3.7x)        |
+| [Cloudflare sandbox](https://developers.cloudflare.com/sandbox/)               | 880 (37x)   | 960 (42x)      | 886 (25x)         | 914 (12x)  | 3243 (9.4x)        |
+| [Vercel](https://vercel.com/docs/sandbox)                                      | 1070 (45x)  | 772 (34x)      | 944 (26x)         | 1543 (21x) | 5934 (17x)         |
+| [boat.dev](https://boat.dev)                                                   | 2395 (100x) | 1016 (44x)     | 2390 (66x)        | 3702 (50x) | 7480 (22x)         |
 
 - Pydantic Logfire (turbo): Pydantic Logfire with `pre_warm=5`: the client keeps five sessions open in the background, so asking for one takes a session that already exists instead of waiting for one to start. They are opened before the timer starts, and the second the benchmark waits between sessions is enough for the pool to refill. Every other row starts its sandbox inside the timed part.
 - Daytona: The sandboxes are in Daytona's `us` region.
@@ -52,6 +53,7 @@ uv sync
 | Vercel                   | `benchmarks.vercel`             | `VERCEL_OIDC_TOKEN`, which `vercel env pull` writes and which lasts 12 hours                        |
 | boat.dev                 | `benchmarks.boat`               | `BOAT_API_KEY`, and `ssh` on your machine                                                           |
 | boxd                     | `benchmarks.boxd`               | `BOXD_API_KEY`                                                                                      |
+| Archil                   | `benchmarks.archil`             | `ARCHIL_API_KEY`                                                                                    |
 
 Run a module from the root of the repo, with the number of sessions per case (5 if you leave it out):
 
