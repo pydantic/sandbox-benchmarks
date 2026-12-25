@@ -1068,6 +1068,19 @@ wheels = [
 ]
 
 [[package]]
+name = "pandastack"
+version = "0.11.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+    { name = "websocket-client" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/63/83/99184b6b05dd6e4e9700c574bda21562964e42241ac916abd35a8c936ad1/pandastack-0.11.0.tar.gz", hash = "sha256:7f58de1dc3ae00067c5710f6ea91916fa87adbd88b48d9e5de38bd7771e28e1e", size = 118569, upload-time = "2026-12-23T08:42:20.485Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/18/c838aabf13b9911a6ffb0fbfc5a97a9a9e582ed74a0b6b9d4a6d85baecc5/pandastack-0.11.0-py3-none-any.whl", hash = "sha256:c725f5f22b20a617eca0579eb51c15cb30d1a2b73d55845929752a029b768be2", size = 82266, upload-time = "2026-12-23T08:42:18.355Z" },
+]
+
+[[package]]
 name = "pillow"
 version = "13.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1435,6 +1448,7 @@ dependencies = [
     { name = "logfire", extra = ["agent-sandboxes"] },
     { name = "modal" },
     { name = "numpy" },
+    { name = "pandastack" },
     { name = "pillow" },
     { name = "pydantic-monty-client" },
     { name = "sounddevice" },
@@ -1452,6 +1466,7 @@ requires-dist = [
     { name = "logfire", extras = ["agent-sandboxes"], specifier = ">=5.6.0" },
     { name = "modal", specifier = ">=1.6.4" },
     { name = "numpy", specifier = ">=2.5.5" },
+    { name = "pandastack", specifier = ">=0.11.0" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pydantic-monty-client", specifier = "==1.7.0b1" },
     { name = "sounddevice", specifier = ">=0.5.6" },
